@@ -1,0 +1,53 @@
+#include <iostream>
+#include <string>
+using namespace std;
+
+class Student {
+protected:
+    string name;
+    int age;
+
+public:
+    Student() : name("NoName"), age(0) {}
+
+    Student(string n, int a) : name(n), age(a) {}
+
+    string getName() const { return name; }
+    int getAge() const { return age; }
+
+    void setName(string n) { name = n; }
+    void setAge(int a) { age = a; }
+
+    virtual void Print() const {
+        cout << "Student: " << name << ", Age: " << age << endl;
+    }
+};
+
+class Aspirant : public Student {
+private:
+    string thesisTopic; 
+
+public:
+    Aspirant() : Student(), thesisTopic("unknown") {}
+
+    Aspirant(string n, int a, string topic) : Student(n, a), thesisTopic(topic) {}
+
+    string getThesisTopic() const { return thesisTopic; }
+    void setThesisTopic(string topic) { thesisTopic = topic; }
+
+    void Print() const override {
+        cout << "Aspirant: " << name << ", Age: " << age
+            << ", Thesis Topic: " << thesisTopic << endl;
+    }
+};
+
+int main() {
+    Student s("Yana Semakina", 20);
+    s.Print();
+
+    Aspirant a("Artur Tigranovich", 25, "aartificial intelligence");
+    a.Print();
+
+    a.setThesisTopic("machine learning");
+    cout << "updated thesis: " << a.getThesisTopic() << endl;
+}
